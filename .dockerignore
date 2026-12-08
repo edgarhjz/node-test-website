@@ -1,0 +1,6 @@
+node_modules/
+.env
+*.token
+.config/
+.git
+test
