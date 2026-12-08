@@ -28,7 +28,7 @@ pipeline:
                     environmentVariables:
                       - name: GH_TOKEN
                         type: String
-                        value: <+secrets.getValue('github-token')>
+                        value: <+secrets.getValue('edgar-github-token')>
                     outputVariables: []
                   timeout: 10m
               - step:
