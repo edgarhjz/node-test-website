@@ -1,7 +1,0 @@
-inputSet:
-  name: Dev
-  identifier: Dev
-  orgIdentifier: DevOps
-  projectIdentifier: Harness_Course
-  pipeline:
-    identifier: nodetestwebsite
