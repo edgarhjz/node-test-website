@@ -97,8 +97,7 @@ pipeline:
                     source:
                       type: Inline
                       spec:
-                        script: |
-                          sleep 3 && curl -fsS http://localhost:3000/health
+                        script: sleep 3 && docker exec node-test-website wget -qO- http://localhost:3000/health
                     environmentVariables: []
                     outputVariables: []
                   timeout: 10m
