@@ -1,0 +1,102 @@
+pipeline:
+  name: node-test-website
+  identifier: nodetestwebsite
+  projectIdentifier: Harness_Course
+  orgIdentifier: DevOps
+  tags: {}
+  stages:
+    - stage:
+        name: Build
+        identifier: Build
+        description: ""
+        type: Custom
+        spec:
+          execution:
+            steps:
+              - step:
+                  type: ShellScript
+                  name: clone
+                  identifier: clone
+                  spec:
+                    shell: Bash
+                    executionTarget: {}
+                    source:
+                      type: Inline
+                      spec:
+                        script: |
+                          rm -rf /tmp/site && git clone https://edgarhjz:<+secrets.getValue('github-token')>@github.com/edgarhjz/node-test-website.git /tmp/site
+                    environmentVariables: []
+                    outputVariables: []
+                  timeout: 10m
+              - step:
+                  type: ShellScript
+                  name: test
+                  identifier: test
+                  spec:
+                    shell: Bash
+                    executionTarget: {}
+                    source:
+                      type: Inline
+                      spec:
+                        script: |
+                          cd /tmp/site && npm ci && npm test
+                    environmentVariables: []
+                    outputVariables: []
+                  timeout: 10m
+              - step:
+                  type: ShellScript
+                  name: build-image
+                  identifier: buildimage
+                  spec:
+                    shell: Bash
+                    executionTarget: {}
+                    source:
+                      type: Inline
+                      spec:
+                        script: |
+                          cd /tmp/site
+                          docker build -t node-test-website:<+pipeline.sequenceId> .
+                    environmentVariables: []
+                    outputVariables: []
+                  timeout: 10m
+        tags: {}
+    - stage:
+        name: Deploy
+        identifier: Deploy
+        description: ""
+        type: Custom
+        spec:
+          execution:
+            steps:
+              - step:
+                  type: ShellScript
+                  name: run-container
+                  identifier: runcontainer
+                  spec:
+                    shell: Bash
+                    executionTarget: {}
+                    source:
+                      type: Inline
+                      spec:
+                        script: |
+                          docker rm -f node-test-website 2>/dev/null || true
+                          docker run -d --name node-test-website -p 3000:3000 node-test-website:<+pipeline.sequenceId>
+                    environmentVariables: []
+                    outputVariables: []
+                  timeout: 10m
+              - step:
+                  type: ShellScript
+                  name: health-check
+                  identifier: healthcheck
+                  spec:
+                    shell: Bash
+                    executionTarget: {}
+                    source:
+                      type: Inline
+                      spec:
+                        script: |
+                          sleep 3 && curl -fsS http://localhost:3000/health
+                    environmentVariables: []
+                    outputVariables: []
+                  timeout: 10m
+        tags: {}
