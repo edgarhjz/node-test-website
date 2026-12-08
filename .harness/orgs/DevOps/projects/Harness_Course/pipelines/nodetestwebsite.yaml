@@ -100,3 +100,9 @@ pipeline:
                     outputVariables: []
                   timeout: 10m
         tags: {}
+  properties:
+    ci:
+      codebase:
+        connectorRef: githubnodetestwebsite
+        build: <+input>
+        sparseCheckout: []
