@@ -24,8 +24,11 @@ pipeline:
                       type: Inline
                       spec:
                         script: |
-                          rm -rf /tmp/site && git clone https://edgarhjz:<+secrets.getValue('github-token')>@github.com/edgarhjz/node-test-website.git /tmp/site
-                    environmentVariables: []
+                          rm -rf /tmp/site && git clone "https://edgarhjz:${GH_TOKEN}@github.com/edgarhjz/node-test-website.git" /tmp/site
+                    environmentVariables:
+                      - name: GH_TOKEN
+                        type: String
+                        value: <+secrets.getValue('github-token')>
                     outputVariables: []
                   timeout: 10m
               - step:
